@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>closed-0514 · almost taken! transcript</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+  :root {
+    --bg-base:#0d0b14;--bg-elev:rgba(24,19,36,0.78);--bg-msg-hover:rgba(196,132,252,0.06);
+    --border:rgba(232,162,224,0.14);--border-strong:rgba(244,143,197,0.3);
+    --text-main:#f3effa;--text-muted:#a69ab8;--text-dim:#756988;
+    --pink:#f48fc5;--pink-soft:#f5c2e7;--purple:#a78bfa;
+    --grad:linear-gradient(135deg,#f48fc5 0%,#c084fc 52%,#8b5cf6 100%);
+    --grad-soft:linear-gradient(135deg,rgba(244,143,197,0.16),rgba(167,139,250,0.16));
+    --mention-bg:rgba(167,139,250,0.18);--mention-text:#d8b4fe;
+    --code-bg:rgba(12,9,20,0.75);
+    --shadow-card:0 20px 60px rgba(0,0,0,0.45),0 0 0 1px var(--border);
+    --radius-lg:20px;--radius-md:14px;
+  }
+  body.theme-midnight {
+    --bg-base:#090810;--bg-elev:rgba(17,14,28,0.85);--border:rgba(167,139,250,0.18);
+    --pink:#c084fc;--pink-soft:#d8b4fe;--purple:#818cf8;
+    --grad:linear-gradient(135deg,#a78bfa 0%,#818cf8 55%,#ec4899 100%);
+  }
+  * {box-sizing:border-box;margin:0;padding:0;}
+  html {scroll-behavior:smooth;}
+  body {
+    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+    background:linear-gradient(125deg,#160c1f 0%,#0d0b16 28%,#140b22 55%,#1d0e26 80%,#100b18 100%);
+    background-size:320% 320%;animation:bgShift 24s ease-in-out infinite alternate;
+    color:var(--text-main);min-height:100vh;overflow-x:hidden;line-height:1.5;-webkit-font-smoothing:antialiased;
+  }
+  @keyframes bgShift {0%{background-position:0% 40%;}50%{background-position:100% 60%;}100%{background-position:20% 100%;}}
+  .aurora {position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;}
+  .aurora::before,.aurora::after {content:"";position:fixed;top:0;bottom:0;width:34vw;max-width:420px;pointer-events:none;z-index:0;}
+  .aurora::before {left:0;background:radial-gradient(ellipse at 0% 45%,rgba(244,114,182,0.28) 0%,rgba(192,132,252,0.12) 42%,transparent 76%);animation:sideGlowLeft 16s ease-in-out infinite alternate;}
+  .aurora::after {right:0;background:radial-gradient(ellipse at 100% 55%,rgba(244,114,182,0.26) 0%,rgba(139,92,246,0.14) 44%,transparent 78%);animation:sideGlowRight 18s ease-in-out infinite alternate;}
+  @keyframes sideGlowLeft {0%{opacity:0.78;transform:translate3d(0,-3%,0);}100%{opacity:1;transform:translate3d(0,6%,0);}}
+  @keyframes sideGlowRight {0%{opacity:0.95;transform:translate3d(0,4%,0);}100%{opacity:0.72;transform:translate3d(0,-5%,0);}}
+  .orb {position:absolute;border-radius:999px;filter:blur(95px);opacity:0.36;will-change:transform;}
+  .orb-1 {width:520px;height:520px;top:-120px;left:-130px;background:radial-gradient(circle,#f472b6 0%,#c084fc 42%,transparent 72%);animation:driftA 20s ease-in-out infinite alternate;}
+  .orb-2 {width:560px;height:560px;top:12%;right:-160px;background:radial-gradient(circle,#f472b6 0%,#8b5cf6 48%,transparent 74%);animation:driftB 22s ease-in-out infinite alternate;}
+  .orb-3 {width:460px;height:460px;bottom:-140px;left:26%;background:radial-gradient(circle,#ec4899 0%,#a78bfa 50%,transparent 72%);opacity:0.24;animation:driftA 26s ease-in-out infinite alternate-reverse;}
+  @keyframes driftA {0%{transform:translate3d(0,0,0) scale(1);}100%{transform:translate3d(42px,32px,0) scale(1.06);}}
+  @keyframes driftB {0%{transform:translate3d(0,0,0) scale(1);}100%{transform:translate3d(-48px,40px,0) scale(1.08);}}
+  .top-glow-line {position:fixed;top:0;left:0;right:0;height:2px;background:var(--grad);z-index:60;opacity:0.9;}
+  .topbar {position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:rgba(13,11,20,0.72);border-bottom:1px solid var(--border);}
+  .topbar-inner {max-width:980px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+  .brand {display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text-main);flex-shrink:0;}
+  .brand-logo {width:34px;height:34px;border-radius:50%;background:#0b0a10;display:grid;place-items:center;box-shadow:0 0 0 1.5px rgba(244,143,197,0.5),0 0 18px rgba(192,132,252,0.28);transition:transform 0.25s ease;}
+  .brand:hover .brand-logo {transform:scale(1.08) rotate(-4deg);}
+  .brand-text {display:flex;flex-direction:column;line-height:1.1;}
+  .brand-name {font-size:14px;font-weight:700;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .brand-sub {font-size:11px;color:var(--text-dim);font-weight:500;}
+  .topbar-actions {display:flex;align-items:center;gap:8px;}
+  .btn {appearance:none;position:relative;overflow:hidden;border:1px solid rgba(244,143,197,0.26);background:linear-gradient(145deg,rgba(255,255,255,0.07),rgba(192,132,252,0.08));color:var(--text-main);font-family:inherit;font-size:12.5px;font-weight:600;padding:8px 14px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;backdrop-filter:blur(12px);box-shadow:inset 0 1px 0 rgba(255,255,255,0.12),0 4px 14px rgba(0,0,0,0.22);transition:transform 0.24s cubic-bezier(0.22,1,0.36,1),border-color 0.24s ease,box-shadow 0.24s ease;white-space:nowrap;}
+  .btn:hover {background:linear-gradient(145deg,rgba(244,114,182,0.22),rgba(167,139,250,0.22));border-color:rgba(244,143,197,0.58);box-shadow:inset 0 1px 0 rgba(255,255,255,0.22),0 8px 24px rgba(244,114,182,0.24);transform:translateY(-2px);}
+  .btn-primary {background:linear-gradient(120deg,#f472b6 0%,#c084fc 50%,#8b5cf6 100%);background-size:190% 190%;border-color:rgba(255,255,255,0.26);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,0.35),0 8px 26px rgba(244,114,182,0.34);animation:btnGradFlow 6s ease-in-out infinite alternate;}
+  @keyframes btnGradFlow {0%{background-position:0% 50%;}100%{background-position:100% 50%;}}
+  .btn-primary::after {content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,0.28) 50%,transparent 75%);transform:translateX(-120%);transition:transform 0.65s ease;}
+  .btn-primary:hover::after {transform:translateX(120%);}
+  .page {position:relative;z-index:1;max-width:980px;margin:0 auto;padding:28px 20px 80px;}
+  .hero-card {background:var(--bg-elev);backdrop-filter:blur(20px);border-radius:var(--radius-lg);padding:26px 26px 22px;box-shadow:var(--shadow-card);position:relative;overflow:hidden;animation:riseIn 0.55s cubic-bezier(0.22,1,0.36,1) both;}
+  .hero-card::before {content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--grad);}
+  @keyframes riseIn {from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+  .ticket-badge-row {display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
+  .pill {display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--grad-soft);border:1px solid var(--border-strong);color:var(--pink-soft);}
+  .pill-dot {width:7px;height:7px;border-radius:50%;background:var(--pink);box-shadow:0 0 10px var(--pink);animation:softPulse 2.4s ease-in-out infinite;}
+  @keyframes softPulse {0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.55;transform:scale(0.85);}}
+  .pill-muted {background:rgba(255,255,255,0.04);border-color:var(--border);color:var(--text-muted);text-transform:none;letter-spacing:0;font-weight:500;}
+  .hero-title {font-size:clamp(24px,3.6vw,32px);font-weight:800;letter-spacing:-0.025em;}
+  .hero-title span {background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .hero-sub {color:var(--text-muted);font-size:13.5px;margin-top:4px;}
+  .meta-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:16px;}
+  .meta-item {background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:var(--radius-md);padding:12px 14px;transition:border-color 0.2s ease,transform 0.2s ease;}
+  .meta-item:hover {border-color:var(--border-strong);transform:translateY(-2px);}
+  .meta-label {font-size:11px;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-dim);font-weight:600;margin-bottom:5px;}
+  .meta-value {font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:8px;}
+  .mini-ava {width:22px;height:22px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;font-size:11px;font-weight:700;}
+  .summary-box {margin-top:16px;border-radius:var(--radius-md);background:linear-gradient(135deg,rgba(244,143,197,0.08),rgba(139,92,246,0.1));border:1px solid rgba(244,143,197,0.24);overflow:hidden;}
+  .summary-header {width:100%;border:0;background:transparent;color:var(--text-main);font-family:inherit;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;text-align:left;}
+  .summary-header-left {display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--pink-soft);}
+  .chevron {transition:transform 0.25s ease;color:var(--text-muted);}
+  .summary-box.collapsed .chevron {transform:rotate(-90deg);}
+  .summary-body {max-height:360px;overflow:hidden;transition:max-height 0.32s ease,opacity 0.25s ease,padding 0.25s ease;padding:0 16px 15px;opacity:1;}
+  .summary-box.collapsed .summary-body {max-height:0;opacity:0;padding:0 16px 0;}
+  .summary-text {font-size:13.5px;color:#e6ddf5;line-height:1.68;}
+  .controls-bar {margin:22px 0 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;}
+  .search-wrap {position:relative;flex:1 1 250px;max-width:380px;}
+  .search-icon {position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--text-dim);pointer-events:none;}
+  .search-input {width:100%;background:var(--bg-elev);border:1px solid var(--border);border-radius:999px;padding:9px 14px 9px 36px;color:var(--text-main);font-family:inherit;font-size:13px;outline:none;transition:border-color 0.2s ease,box-shadow 0.2s ease;}
+  .search-input:focus {border-color:var(--pink);box-shadow:0 0 0 3px rgba(244,143,197,0.14);}
+  .filter-pills {display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+  .filter-pill {border:1px solid rgba(244,143,197,0.2);background:linear-gradient(145deg,rgba(255,255,255,0.045),rgba(192,132,252,0.05));color:var(--text-muted);font-family:inherit;font-size:12px;font-weight:600;padding:7px 13px;border-radius:999px;cursor:pointer;transition:transform 0.22s ease,color 0.2s ease,border-color 0.2s ease;}
+  .filter-pill:hover {color:var(--text-main);border-color:rgba(244,143,197,0.5);background:rgba(244,114,182,0.14);transform:translateY(-1px);}
+  .filter-pill.active {background:linear-gradient(125deg,#f472b6 0%,#c084fc 55%,#8b5cf6 100%);border-color:rgba(255,255,255,0.28);color:#fff;box-shadow:0 6px 18px rgba(244,114,182,0.32);}
+  .match-count {font-size:12px;color:var(--text-dim);margin-bottom:10px;min-height:18px;}
+  .chat-card {background:var(--bg-elev);backdrop-filter:blur(18px);border-radius:var(--radius-lg);box-shadow:var(--shadow-card);padding:18px 0 22px;}
+  .date-divider {display:flex;align-items:center;gap:12px;padding:10px 24px 12px;color:var(--text-dim);font-size:11.5px;font-weight:600;}
+  .date-divider::before,.date-divider::after {content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);}
+  .msg {display:grid;grid-template-columns:44px 1fr;gap:14px;padding:10px 24px;position:relative;transition:background 0.18s ease;opacity:0;transform:translateY(10px);animation:msgIn 0.4s cubic-bezier(0.22,1,0.36,1) forwards;}
+  .msg:hover {background:var(--bg-msg-hover);}
+  .msg.hidden {display:none;}
+  @keyframes msgIn {to{opacity:1;transform:translateY(0);}}
+  .msg-avatar {width:42px;height:42px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-weight:700;font-size:15px;flex-shrink:0;border:1.5px solid rgba(255,255,255,0.08);margin-top:2px;}
+  .msg-body {min-width:0;}
+  .reply-ref {display:flex;align-items:center;gap:7px;font-size:12px;color:var(--text-dim);margin-bottom:4px;}
+  .reply-line {width:24px;height:10px;border-left:2px solid rgba(192,132,252,0.45);border-top:2px solid rgba(192,132,252,0.45);border-top-left-radius:6px;margin-left:-30px;margin-top:6px;}
+  .reply-user {color:var(--purple);font-weight:600;}
+  .msg-header {display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-bottom:3px;}
+  .author {font-size:14.5px;font-weight:700;}
+  .author-bot {color:#f5c2e7;} .author-staff {color:#c4b5fd;} .author-user {color:#f3effa;}
+  .tag-badge {font-size:10px;font-weight:800;letter-spacing:0.04em;padding:2px 6px;border-radius:5px;text-transform:uppercase;}
+  .tag-app {background:linear-gradient(135deg,#7c3aed,#a78bfa);color:#fff;}
+  .tag-staff {background:rgba(167,139,250,0.18);color:#d8b4fe;border:1px solid rgba(167,139,250,0.35);}
+  .tag-op {background:linear-gradient(135deg,#f48fc5,#a78bfa);color:#fff;border-radius:999px;padding:2px 7px;}
+  .timestamp {font-size:11.5px;color:var(--text-dim);}
+  .msg-text {font-size:14px;color:#eae4f4;line-height:1.55;word-wrap:break-word;}
+  .mention {background:var(--mention-bg);color:var(--mention-text);padding:1px 6px;border-radius:5px;font-weight:600;font-size:13px;}
+  code.inline {font-family:'JetBrains Mono',monospace;background:var(--code-bg);border:1px solid rgba(255,255,255,0.07);padding:1px 6px;border-radius:5px;font-size:12.2px;color:var(--pink-soft);}
+  mark.hl {background:rgba(244,143,197,0.38);color:#fff;padding:0 2px;border-radius:3px;}
+  .dc-embed {margin-top:9px;max-width:520px;background:rgba(14,11,22,0.72);border:1px solid var(--border);border-left:4px solid var(--pink);border-radius:8px 12px 12px 8px;padding:13px 15px;}
+  .dc-embed.purple {border-left-color:var(--purple);}
+  .dc-embed-title {font-size:14px;font-weight:700;margin-bottom:5px;}
+  .dc-embed-desc {font-size:13px;color:var(--text-muted);line-height:1.5;}
+  .dc-embed-fields {display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px;}
+  .dc-field-name {font-size:11px;font-weight:700;color:var(--text-dim);text-transform:uppercase;}
+  .dc-field-val {font-size:12.8px;color:var(--text-main);font-weight:500;}
+  .dc-embed-footer {margin-top:10px;font-size:11px;color:var(--text-dim);}
+  .att-image-btn {margin-top:9px;display:block;max-width:420px;width:100%;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:#120e1c;cursor:zoom-in;padding:0;transition:transform 0.22s ease,border-color 0.22s ease;}
+  .att-image-btn:hover {transform:translateY(-2px);border-color:var(--border-strong);}
+  .att-caption {display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-dim);padding:7px 11px;background:rgba(13,11,20,0.7);border-top:1px solid var(--border);}
+  .reactions {display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+  .reaction {display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:8px;background:rgba(167,139,250,0.12);border:1px solid rgba(167,139,250,0.28);}
+  .closed-divider {margin:18px 24px 4px;padding:14px 18px;border-radius:var(--radius-md);background:var(--grad-soft);border:1px dashed var(--border-strong);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--text-muted);}
+  .closed-divider strong {color:var(--pink-soft);}
+  .footer {text-align:center;color:var(--text-dim);font-size:12px;margin-top:26px;}
+  .footer span {background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700;}
+  .fab-top {position:fixed;right:22px;bottom:22px;z-index:40;width:42px;height:42px;border-radius:50%;border:1px solid var(--border-strong);background:rgba(22,18,36,0.9);color:var(--pink-soft);cursor:pointer;display:grid;place-items:center;opacity:0;transform:translateY(10px);pointer-events:none;transition:all 0.22s ease;}
+  .fab-top.visible {opacity:1;transform:translateY(0);pointer-events:auto;}
+  .lightbox {position:fixed;inset:0;z-index:100;background:rgba(7,5,12,0.88);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px;}
+  .lightbox.open {display:flex;}
+  .lightbox-inner {max-width:90vw;max-height:88vh;border-radius:16px;overflow:hidden;border:1px solid var(--border-strong);background:#141022;box-shadow:0 30px 80px rgba(0,0,0,0.65);}
+  .lightbox-bar {display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--border);font-size:12.5px;color:var(--text-muted);}
+  .lightbox img {max-width:88vw;max-height:78vh;display:block;object-fit:contain;}
+  .toast {position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);z-index:120;background:#1c162d;border:1px solid var(--border-strong);color:var(--text-main);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:all 0.25s ease;}
+  .toast.show {opacity:1;transform:translate(-50%,0);}
+  @media (max-width:640px) {
+    .btn-label-hide {display:none;}
+    .msg {padding:9px 14px;gap:10px;grid-template-columns:36px 1fr;}
+    .msg-avatar {width:36px;height:36px;}
+    .reply-line {margin-left:-24px;width:18px;}
+  }
+  @media (prefers-reduced-motion:reduce) {
+    body,.aurora::before,.aurora::after,.orb,.pill-dot,.msg,.btn-primary {animation:none !important;opacity:1 !important;transform:none !important;}
+  }
+</style>
+</head>
+<body>
+  <div class="top-glow-line"></div>
+  <div class="aurora" aria-hidden="true"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <div class="brand-logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 20.5c-.4 0-.8-.15-1.1-.43C6.1 15.63 3 12.74 3 9.2 3 6.32 5.23 4 8.05 4c1.56 0 3.05.72 3.95 1.88C12.9 4.72 14.39 4 15.95 4 18.77 4 21 6.32 21 9.2c0 3.54-3.1 6.43-7.9 10.87-.3.28-.7.43-1.1.43Z" fill="#fff"/></svg></div>
+        <div class="brand-text"><span class="brand-name">@almost taken!</span><span class="brand-sub">ticket archive</span></div>
+      </a>
+      <div class="topbar-actions">
+        <button class="btn" id="themeBtn" type="button"><span class="btn-label-hide" id="themeLabel">Pink × Purple</span></button>
+        <button class="btn" id="copyBtn" type="button"><span class="btn-label-hide">Copy link</span></button>
+        <button class="btn btn-primary" id="downloadBtn" type="button"><span>Download</span></button>
+      </div>
+    </div>
+  </header>
+  <main class="page" id="top">
+    <section class="hero-card">
+      <div class="ticket-badge-row">
+        <span class="pill"><span class="pill-dot"></span>closed ticket</span>
+        <span class="pill pill-muted">archived · Jan 02, 2027</span>
+      </div>
+      <h1 class="hero-title">#<span>closed-0514</span></h1>
+      <p class="hero-sub">read-only discord ticket transcript · generated automatically</p>
+      <div class="meta-grid">
+        <div class="meta-item"><div class="meta-label">Ticket Owner</div><div class="meta-value"><span class="mini-ava" style="background:linear-gradient(135deg,#f48fc5,#fb7185);color:#fff;">Ｆ</span>@ｆａｗｎｂｕｎｎｉ！</div></div>
+        <div class="meta-item"><div class="meta-label">Claimed By</div><div class="meta-value"><span class="mini-ava" style="background:linear-gradient(135deg,#a78bfa,#6366f1);color:#fff;">̶</span>@̶A̶r̶i̶u̶s̶ | ₛₕₑ/ₕₑᵣ</div></div>
+        <div class="meta-item"><div class="meta-label">Messages</div><div class="meta-value">9 messages · 0 files</div></div>
+        <div class="meta-item"><div class="meta-label">Closed By</div><div class="meta-value">staff</div></div>
+      </div>
+      <div class="summary-box" id="summaryBox">
+        <button class="summary-header" id="summaryToggle" type="button">
+          <span class="summary-header-left">✨ ai summary</span>
+          <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="summary-body"><p class="summary-text"><strong>why opened:</strong> ｆａｗｎｂｕｎｎｉ！ opened the ticket to get verified.<br><strong>what happened:</strong> staff informed the user that verification is required due to having a new account and provided the verification steps. before the user could send the required selfies, the user left the server and staff closed the ticket.<br><strong>outcome:</strong> the ticket was closed by staff after the user left the server without completing verification.</p></div>
+      </div>
+    </section>
+    <div class="controls-bar">
+      <div class="search-wrap">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input class="search-input" id="searchInput" type="text" placeholder="Search messages in this ticket..." />
+      </div>
+      <div class="filter-pills" id="filterPills"><button class="filter-pill active" data-filter="all" type="button">All</button><button class="filter-pill" data-filter="557628352828014614" type="button">@Ticket Tool</button><button class="filter-pill" data-filter="1583499652714725619" type="button">@almost taken!</button><button class="filter-pill" data-filter="737786797446135808" type="button">@̶A̶r̶i̶u̶s̶ | ₛₕₑ/ₕₑᵣ</button></div>
+    </div>
+    <div class="match-count" id="matchCount"></div>
+    <section class="chat-card" id="chatCard">
+      <div class="date-divider">January 02, 2027</div><article class="msg" data-author="557628352828014614" style="animation-delay:0.000s"><div class="msg-avatar" style="background:#0c0a12;color:#fff;"><img src="https://cdn.discordapp.com/avatars/557628352828014614/dd89587457ef9f971d331426cad9e2be.png?size=128" alt="Ticket Tool" loading="lazy" style="width:100%;height:100%;object-fit:cover;" onerror="this.remove();" /></div><div class="msg-body"><div class="msg-header"><span class="author author-bot">Ticket Tool</span><span class="tag-badge tag-app">APP</span><span class="timestamp">4:45 AM</span></div><div class="msg-text"><p>please don&#x27;t ping the staff team, they will be with you very soon.<br><span class="mention">@Staff!</span> | <span class="mention">@ｆａｗｎｂｕｎｎｉ！</span> Welcome! How can we help you?</p></div><div class="dc-embed"><div class="dc-embed-desc">Support will be with you shortly.<br>To close this press the close button</div><div class="dc-embed-footer">TicketTool.xyz - Ticketing without clutter</div></div></div></article><article class="msg" data-author="1583499652714725619" style="animation-delay:0.025s"><div class="msg-avatar" style="background:#0c0a12;color:#fff;"><img src="https://cdn.discordapp.com/avatars/1583499652714725619/df1daa2a23d0ac0c3733a66229a780d6.png?size=128" alt="almost taken!" loading="lazy" style="width:100%;height:100%;object-fit:cover;" onerror="this.remove();" /></div><div class="msg-body"><div class="msg-header"><span class="author author-bot">almost taken!</span><span class="tag-badge tag-app">APP</span><span class="timestamp">4:45 AM</span></div><div class="msg-text"><p>hi! how can I assist you today?</p></div></div></article><article class="msg" data-author="737786797446135808" style="animation-delay:0.050s"><div class="msg-avatar" style="background:linear-gradient(135deg,#a78bfa,#6366f1);color:#fff;"><img src="https://cdn.discordapp.com/guilds/1546754705693212804/users/737786797446135808/avatars/26938e5c9e322353cb38e3952848f3a3.png?size=128" alt="̶A̶r̶i̶u̶s̶ | ₛₕₑ/ₕₑᵣ" loading="lazy" style="width:100%;height:100%;object-fit:cover;" onerror="this.remove();" /></div><div class="msg-body"><div class="msg-header"><span class="author author-staff">̶A̶r̶i̶u̶s̶ | ₛₕₑ/ₕₑᵣ</span><span class="tag-badge tag-staff">STAFF</span><span class="timestamp">4:46 AM</span></div><div class="msg-text"><p>Hiyaa so ur gonna need to verify cuz ur account is so new</p></div></div></article><article class="msg" data-author="1583499652714725619" style="animation-delay:0.075s"><div class="msg-avatar" style="background:#0c0a12;color:#fff;"><img src="https://cdn.discordapp.com/avatars/1583499652714725619/df1daa2a23d0ac0c3733a66229a780d6.png?size=128" alt="almost taken!" loading="lazy" style="width:100%;height:100%;object-fit:cover;" onerror="this.remove();" /></div><div class="msg-body"><div class="msg-header"><span class="author author-bot">almost taken!</span><span class="tag-badge tag-app">APP</span><span class="timestamp">4:46 AM</span></div><div class="msg-text"></div><div class="dc-embed purple"><div class="dc-embed-desc">## ✅ how to get verified<br><br>-# follow the steps below and our staff team will review your photos shortly!<br>​<br><strong>— steps</strong><br><br><strong>1.</strong> take <strong>2–3 selfies</strong> of yourself holding a paper with your <strong>discord username</strong> written on it.<br><br><strong>2.</strong> make sure your <strong>face</strong> and the <strong>paper</strong> are clearly visible in good lighting.<br><br><strong>3.</strong> send your selfies right here in this ticket <em>(together or one by one)</em>.<br><br><strong>4.</strong> hang tight and wait for the staff team to review them!<br>​<br><strong>— why verify? (perks)</strong><br><br>• apply for <strong>moderator</strong> <em>(verified role is required to apply)</em><br><br>• get a special <strong>verified role</strong><br><br>• unlock <strong>verified-only channels</strong> and more<br>​</div><div class="dc-embed-footer">almost taken! · verification guide</div></div></div></article><article class="msg" data-author="737786797446135808" style="animation-delay:0.100s"><div class="msg-avatar" style="background:linear-gradient(135deg,#a78bfa,#6366f1);color:#fff;"><img src="https://cdn.discordapp.com/guilds/1546754705693212804/users/737786797446135808/avatars/26938e5c9e322353cb38e3952848f3a3.png?size=128" alt="̶A̶r̶i̶u̶s̶ | ₛₕₑ/ₕₑᵣ" loading="lazy" style="width:100%;height:100%;object-fit:cover;" onerror="this.remove();" /></div><div class="msg-body"><div class="reply-ref"><div class="reply-line"></div><span class="reply-user">@almost taken!</span><span>[attachment/embed]</span></div><div class="msg-header"><span class="author author-staff">̶A̶r̶i̶u̶s̶ | ₛₕₑ/ₕₑᵣ</span><span class="tag-badge tag-staff">STAFF</span><span class="timestamp">4:46 AM</span></div><div class="msg-text"><p>Steps are shown here ^^</p></div></div></article><article class="msg" data-author="1583499652714725619" style="animation-delay:0.125s"><div class="msg-avatar" style="background:#0c0a12;color:#fff;"><img src="https://cdn.discordapp.com/avatars/1583499652714725619/df1daa2a23d0ac0c3733a66229a780d6.png?size=128" alt="almost taken!" loading="lazy" style="width:100%;height:100%;object-fit:cover;" onerror="this.remove();" /></div><div class="msg-body"><div class="reply-ref"><div class="reply-line"></div><span class="reply-user">@almost taken!</span><span>hi! how can I assist you today?</span></div><div class="msg-header"><span class="author author-bot">almost taken!</span><span class="tag-badge tag-app">APP</span><span class="timestamp">4:46 AM</span></div><div class="msg-text"><p>case claimed by <span class="mention">@̶A̶r̶i̶u̶s̶ | ₛₕₑ/ₕₑᵣ</span> — I&#x27;ll step back now, staff got you from here</p></div></div></article><article class="msg" data-author="737786797446135808" style="animation-delay:0.150s"><div class="msg-avatar" style="background:linear-gradient(135deg,#a78bfa,#6366f1);color:#fff;"><img src="https://cdn.discordapp.com/guilds/1546754705693212804/users/737786797446135808/avatars/26938e5c9e322353cb38e3952848f3a3.png?size=128" alt="̶A̶r̶i̶u̶s̶ | ₛₕₑ/ₕₑᵣ" loading="lazy" style="width:100%;height:100%;object-fit:cover;" onerror="this.remove();" /></div><div class="msg-body"><div class="msg-header"><span class="author author-staff">̶A̶r̶i̶u̶s̶ | ₛₕₑ/ₕₑᵣ</span><span class="tag-badge tag-staff">STAFF</span><span class="timestamp">4:48 AM</span></div><div class="msg-text"><p>She left <img src="https://cdn.discordapp.com/emojis/1551834426688929802.png?size=48" alt=":stare:" style="width:1.25em;height:1.25em;vertical-align:-0.25em;object-fit:contain;" /></p></div></div></article><article class="msg" data-author="557628352828014614" style="animation-delay:0.175s"><div class="msg-avatar" style="background:#0c0a12;color:#fff;"><img src="https://cdn.discordapp.com/avatars/557628352828014614/dd89587457ef9f971d331426cad9e2be.png?size=128" alt="Ticket Tool" loading="lazy" style="width:100%;height:100%;object-fit:cover;" onerror="this.remove();" /></div><div class="msg-body"><div class="msg-header"><span class="author author-bot">Ticket Tool</span><span class="tag-badge tag-app">APP</span><span class="timestamp">4:48 AM</span></div><div class="msg-text"></div><div class="dc-embed purple"><div class="dc-embed-desc">Ticket Closed by <span class="mention">@737786797446135808</span></div></div></div></article><article class="msg" data-author="557628352828014614" style="animation-delay:0.200s"><div class="msg-avatar" style="background:#0c0a12;color:#fff;"><img src="https://cdn.discordapp.com/avatars/557628352828014614/dd89587457ef9f971d331426cad9e2be.png?size=128" alt="Ticket Tool" loading="lazy" style="width:100%;height:100%;object-fit:cover;" onerror="this.remove();" /></div><div class="msg-body"><div class="msg-header"><span class="author author-bot">Ticket Tool</span><span class="tag-badge tag-app">APP</span><span class="timestamp">4:48 AM</span></div><div class="msg-text"></div><div class="dc-embed"><div class="dc-embed-desc"><pre style="background:rgba(12,9,20,0.85);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px 12px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:12px;color:#f5c2e7;margin:6px 0;">Support team ticket controls</pre></div></div></div></article>
+      <div class="closed-divider"><span><strong>ticket closed &amp; archived</strong> · moved to <code class="inline">closed tickets</code></span><span>4:48 AM · @almost taken!</span></div>
+    </section>
+    <footer class="footer">powered by <span>@almost taken!</span></footer>
+  </main>
+  <button class="fab-top" id="fabTop" type="button" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="18 15 12 9 6 15"/></svg></button>
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar"><span id="lbName">image</span><button class="btn" id="closeLightboxBtn" type="button">Close</button></div>
+      <img id="lbImg" src="" alt="preview" />
+    </div>
+  </div>
+  <div class="toast" id="toast">Copied!</div>
+  <script>
+    (function(){
+      const searchInput=document.getElementById('searchInput'),filterPills=document.querySelectorAll('.filter-pill'),messages=Array.from(document.querySelectorAll('.msg')),matchCount=document.getElementById('matchCount'),summaryBox=document.getElementById('summaryBox'),summaryToggle=document.getElementById('summaryToggle'),themeBtn=document.getElementById('themeBtn'),themeLabel=document.getElementById('themeLabel'),copyBtn=document.getElementById('copyBtn'),downloadBtn=document.getElementById('downloadBtn'),fabTop=document.getElementById('fabTop'),lightbox=document.getElementById('lightbox'),lbImg=document.getElementById('lbImg'),lbName=document.getElementById('lbName'),closeLightboxBtn=document.getElementById('closeLightboxBtn'),toast=document.getElementById('toast');
+      let activeFilter='all',toastTimer=null;
+      messages.forEach(m=>{const t=m.querySelector('.msg-text');if(t)t.dataset.origHtml=t.innerHTML;});
+      function showToast(x){toast.textContent=x;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),2200);}
+      function escRx(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+      function apply(){const q=searchInput.value.trim().toLowerCase();let v=0;messages.forEach(m=>{const t=m.querySelector('.msg-text');if(t&&t.dataset.origHtml!==undefined)t.innerHTML=t.dataset.origHtml;const okA=activeFilter==='all'||m.dataset.author===activeFilter;const okQ=!q||m.textContent.toLowerCase().includes(q);if(okA&&okQ){m.classList.remove('hidden');v++;if(q&&t){const rx=new RegExp('('+escRx(q)+')','gi');const w=document.createTreeWalker(t,NodeFilter.SHOW_TEXT);const ns=[];let n;while((n=w.nextNode()))if(n.nodeValue&&rx.test(n.nodeValue))ns.push(n);ns.forEach(n=>{const sp=document.createElement('span');sp.innerHTML=n.nodeValue.replace(rx,'<mark class="hl">$1</mark>');n.parentNode.replaceChild(sp,n);});}}else m.classList.add('hidden');});matchCount.textContent=(q||activeFilter!=='all')?`Showing ${v} of ${messages.length} messages`:'';}
+      searchInput.addEventListener('input',apply);
+      filterPills.forEach(p=>p.addEventListener('click',()=>{filterPills.forEach(x=>x.classList.remove('active'));p.classList.add('active');activeFilter=p.dataset.filter;apply();}));
+      summaryToggle.addEventListener('click',()=>summaryBox.classList.toggle('collapsed'));
+      themeBtn.addEventListener('click',()=>{const mid=document.body.classList.toggle('theme-midnight');themeLabel.textContent=mid?'Midnight Purple':'Pink × Purple';showToast(mid?'Switched to Midnight Purple':'Switched to Pink × Purple');});
+      copyBtn.addEventListener('click',()=>{const u=window.location.href;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(()=>showToast('Link copied!')).catch(()=>showToast('Copy from address bar'));else showToast('Copy from address bar');});
+      downloadBtn.addEventListener('click',()=>{const b=new Blob([document.documentElement.outerHTML],{type:'text/html;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='closed-0514.html';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);showToast('Downloaded closed-0514.html');});
+      document.querySelectorAll('[data-lb-src]').forEach(btn=>btn.addEventListener('click',()=>{lbImg.src=btn.dataset.lbSrc;lbName.textContent=btn.dataset.lbName||'image';lightbox.classList.add('open');}));
+      closeLightboxBtn.addEventListener('click',()=>lightbox.classList.remove('open'));
+      lightbox.addEventListener('click',e=>{if(e.target===lightbox)lightbox.classList.remove('open');});
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')lightbox.classList.remove('open');});
+      window.addEventListener('scroll',()=>fabTop.classList.toggle('visible',window.scrollY>220),{passive:true});
+      fabTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+    })();
+  </script>
+</body>
+</html>
